@@ -1,17 +1,18 @@
 {
   "name": "@fipsign/mcp",
-  "version": "0.1.4",
-  "description": "MCP server for FIPSign — post-quantum signing via ML-DSA-65 (NIST FIPS 204)",
+  "version": "0.2.0",
+  "description": "MCP server for FIPSign: post-quantum signing and private certificate authority (ML-DSA, NIST FIPS 204)",
   "type": "module",
-  "main": "./dist/index.js",
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "test": "tsc && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "mcp",
@@ -32,14 +33,18 @@
   },
   "homepage": "https://fipsign.dev",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.15.0",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@noble/post-quantum": "^0.6.1"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@types/node": "^22.19.20",
     "typescript": "^5.5.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
+  },
+  "bin": {
+    "fipsign-mcp": "dist/index.js"
   }
 }
